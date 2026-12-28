@@ -16,5 +16,18 @@ jobs:
         run: xcodegen generate
       - name: Build for simulator
         run: xcodebuild build -scheme CampusOS -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+      - name: Select available iPhone simulator
+        id: simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun simctl list devices available
+          UDID=$(xcrun simctl list devices available | grep -E 'iPhone' | head -n 1 | sed -E 's/.*\(([0-9A-Fa-f-]{36})\).*/\1/')
+          if [ -z "$UDID" ]; then
+            echo "::error::No available iPhone simulator found"
+            exit 1
+          fi
+          echo "Selected iPhone simulator UDID: $UDID"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
       - name: Run tests
-        run: xcodebuild test -scheme CampusOS -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO
+        run: xcodebuild test -scheme CampusOS -destination 'platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}' CODE_SIGNING_ALLOWED=NO
