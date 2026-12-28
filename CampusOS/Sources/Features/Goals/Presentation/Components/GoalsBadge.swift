@@ -6,6 +6,6 @@ struct GoalsBadge: View {
             .font(.caption.weight(.semibold))
             .padding(.horizontal, 9)
             .padding(.vertical, 5)
-            .background(Color.indigo.opacity(0.12), in: Capsule())
+            .background(AppColors.accent.opacity(0.12), in: Capsule())
     }
 }
