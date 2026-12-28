@@ -112,6 +112,12 @@ The current release uses SwiftData for local persistence of tasks, courses, and 
 xcodebuild test -scheme CampusOS -destination 'platform=iOS Simulator,name=iPhone 16'
 ```
 
+If that simulator is not installed in your Xcode, list the available
+ones with `xcrun simctl list devices available` and substitute a name.
+The suite covers GPA calculation (simple and credit-weighted), safe
+collection subscripting, date formatting/study-week helpers, and
+`TaskItem` defaults.
+
 ## Roadmap
 
 - [ ] Complete weekly timetable editor and recurring sessions
